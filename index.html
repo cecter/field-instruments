@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Three interactive, cursor-responsive drawings built from families of curves."
+    />
+    <title>Field Instruments · Interactive diagrams</title>
+    <script defer src="./field-instruments.js"></script>
+    <style>
+      :root {
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        color: #16252c;
+        background: #f8f6f0;
+        --line: #b6bfbd;
+        --fire: #ac4214;
+        --mono: "SFMono-Regular", Consolas, monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: min(92%, 1240px);
+        margin: 0 auto;
+        padding-bottom: 3rem;
+      }
+      header,
+      footer,
+      .tools,
+      figcaption,
+      .plate {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1em;
+      }
+      header,
+      footer {
+        font: 500 0.82rem/1.5 var(--mono);
+        padding: 1.35em 0;
+      }
+      header {
+        border-bottom: 1px solid currentColor;
+      }
+      footer {
+        margin-top: 4rem;
+        border-top: 1px solid var(--line);
+      }
+      a {
+        color: var(--fire);
+        text-decoration-thickness: 0.08em;
+        text-underline-offset: 0.25em;
+      }
+      a:hover {
+        color: #16252c;
+      }
+      .mark {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      svg {
+        color: var(--fire);
+      }
+      .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(2.7rem, 7.2vw, 6.75rem);
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: -0.075em;
+        margin: 0.7em 0 0.18em;
+      }
+      h1 span {
+        color: var(--fire);
+      }
+      .tools {
+        margin-bottom: 2.2rem;
+        flex-wrap: wrap;
+      }
+      p {
+        line-height: 1.6;
+        margin: 0.5rem 0;
+        max-width: 54ch;
+      }
+      .tools p {
+        font-size: clamp(1rem, 1.75vw, 1.26rem);
+      }
+      button {
+        font: inherit;
+        font-weight: 500;
+        padding: 0.85em 1.1em;
+        color: #fff;
+        background: #16252c;
+        border: 1px solid #16252c;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75em;
+      }
+      button::before {
+        content: "";
+        display: block;
+        width: 0.5rem;
+        height: 0.75rem;
+        background: linear-gradient(
+          90deg,
+          #fff 35%,
+          transparent 35%,
+          transparent 65%,
+          #fff 65%
+        );
+      }
+      button[aria-pressed="true"]::before {
+        background: #fff;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+      button:disabled {
+        background: #53606a;
+        border-color: #53606a;
+        cursor: default;
+      }
+      button:hover:enabled {
+        background: var(--fire);
+        border-color: var(--fire);
+      }
+      :focus-visible {
+        outline: 3px solid #294ac8;
+        outline-offset: 5px;
+      }
+      .gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.3rem;
+      }
+      figure {
+        margin: 0;
+        min-width: 0;
+      }
+      .plate {
+        padding: 0.8em 0;
+        font: 500 0.78rem var(--mono);
+        border-top: 1px solid var(--line);
+        color: #495b60;
+      }
+      .plate span:first-child {
+        color: var(--fire);
+      }
+      signal-weave,
+      phase-orbit {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3/2;
+        background: #05152c;
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+      .wide signal-weave {
+        aspect-ratio: 16/9;
+      }
+      code {
+        overflow-wrap: anywhere;
+      }
+      figcaption {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding-top: 1.3rem;
+      }
+      h2 {
+        font-size: 1.9rem;
+        letter-spacing: -0.045em;
+        font-weight: 600;
+        margin: 0;
+      }
+      code {
+        font: 0.8rem/1.5 var(--mono);
+        color: var(--fire);
+      }
+      @media (max-width: 760px) {
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+        .tools {
+          margin-bottom: 1.6rem;
+        }
+        .eyebrow {
+          font-size: 0.64rem;
+        }
+        header {
+          font-size: 0.72rem;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="mark">
+        <svg
+          width="36"
+          height="26"
+          stroke="currentColor"
+          viewBox="0 0 36 26"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path d="M0 2C14 2 22 24 36 24M0 24C14 24 22 2 36 2M0 13H36" />
+          <circle cx="18" cy="13" r="3" fill="currentColor" />
+        </svg>
+        Cecil Teran
+      </div>
+      <span class="eyebrow">Interactive diagrams</span>
+    </header>
+    <main>
+      <h1>Field Instruments<span>.</span></h1>
+      <div class="tools">
+        <p>
+          Try moving your pointer over any drawing or touch a point on a curve.
+          Lift your finger to let the lines settle.
+        </p>
+        <button type="button" aria-pressed="false">Freeze diagrams</button>
+      </div>
+      <div class="gallery">
+        <figure>
+          <div class="plate">
+            <span>01 / Signal</span><span>181 traces</span>
+          </div>
+          <signal-weave aria-hidden="true"></signal-weave>
+          <figcaption>
+            <h2>Signal weave</h2>
+            <p>
+              Two orange paths run through a ribbon of blue filaments. The
+              pointer draws nearby lines up or down and shifts the places where
+              the ribbon folds.
+            </p>
+            <code>&lt;signal-weave&gt;&lt;/signal-weave&gt;</code>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="plate">
+            <span>02 / Phase</span><span>3∶2 frequency ratio</span>
+          </div>
+          <phase-orbit aria-hidden="true"></phase-orbit>
+          <figcaption>
+            <h2>Phase orbit</h2>
+            <p>
+              Two waves run at different frequencies and trace a closed loop.
+              Move sideways to shift the phase or up and down to change its
+              tilt.
+            </p>
+            <code>&lt;phase-orbit&gt;&lt;/phase-orbit&gt;</code>
+          </figcaption>
+        </figure>
+        <figure class="wide">
+          <div class="plate">
+            <span>03 / Focus</span><span>Two moving anchors</span>
+          </div>
+          <signal-weave focus-pair aria-hidden="true"></signal-weave>
+          <figcaption>
+            <h2>Focus pair</h2>
+            <p>
+              Blue filaments converge on two bright points. Move the pointer to
+              bend the paths between them and fan out the outer strands.
+            </p>
+            <code>&lt;signal-weave focus-pair&gt;&lt;/signal-weave&gt;</code>
+          </figcaption>
+        </figure>
+      </div>
+    </main>
+    <footer>
+      <span>Two custom elements · Canvas 2D</span
+      ><a href="./field-instruments.js" download>Download module ↓</a>
+    </footer>
+    <script type="module">
+      const button = document.querySelector("button");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let paused = false;
+      function update() {
+        const frozen = reduced.matches || paused;
+        button.disabled = reduced.matches;
+        button.setAttribute("aria-pressed", String(frozen));
+        button.textContent = reduced.matches
+          ? "Reduced motion"
+          : paused ? "Resume diagrams" : "Freeze diagrams";
+        for (const d of document.querySelectorAll("signal-weave,phase-orbit")) {
+          d.toggleAttribute("still", frozen);
+        }
+      }
+      button.addEventListener("click", () => {
+        paused = !paused;
+        update();
+      });
+      reduced.addEventListener("change", update);
+      update();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "field-instruments",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./field-instruments.js",
+  "scripts": { "test": "node --test test/*.test.js" }
+}
