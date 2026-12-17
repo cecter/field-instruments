@@ -2,6 +2,10 @@
 
 Two custom elements for drawing interactive artwork with Canvas 2D. Move a pointer or touch the drawing to bend the lines. Leave the drawing or lift your finger to let it settle. Both elements are decorative mathematical illustrations.
 
+[Try Focus pair on the live homepage](https://cecilautomations.com/) · [View the demo source](index.html) · [Get the module](field-instruments.js)
+
+![Signal weave, Phase orbit and Focus pair drawn by the components in their resting states](docs/gallery.webp)
+
 - **Signal weave** folds 181 blue traces into a ribbon. Two orange paths highlight how the ribbon bends around the pointer.
 - **Focus pair** is a variation of signal weave. Two points anchor hundreds of filaments. The same seed generates each frame so you can follow individual lines as they move.
 - **Phase orbit** draws a family of closed Lissajous curves. Horizontal movement adjusts the phase and vertical movement changes the tilt.
@@ -53,3 +57,7 @@ Use a modern browser with Web Components, Canvas 2D, Pointer Events, ResizeObser
 Open `index.html` directly in a browser, or from this directory run `python3 -m http.server 8080 --bind 127.0.0.1` and open [the demo](http://127.0.0.1:8080/). Try all three illustrations and the motion toggle.
 
 Run `npm test` with Node.js 22 or later. The suite uses built-in Node modules and a simulated DOM and canvas to check server imports, registration, geometry, pointer handling, reduced motion, resizing and cleanup. No installation step is needed.
+
+## License
+
+[MIT](LICENSE) © 2026 Cecil Teran.

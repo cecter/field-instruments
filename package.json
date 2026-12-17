@@ -4,5 +4,10 @@
   "private": true,
   "type": "module",
   "exports": "./field-instruments.js",
-  "scripts": { "test": "node --test test/*.test.js" }
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "description": "Two pointer-responsive Canvas elements for geometric illustrations",
+  "repository": "github:cecter/field-instruments"
 }
